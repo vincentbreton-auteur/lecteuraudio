@@ -1,0 +1,41 @@
+<div class="custom-audio-playlist">
+  <audio id="playlist-player" controls preload="metadata"></audio>
+  <ol id="playlist-tracks">
+   <li data-src="https://vincentbreton.fr/wp-content/uploads/2025/11/haletant.mp3"> Haletant</li>
+    <li data-src="https://vincentbreton.fr/wp-content/uploads/2025/12/uneerreur.mp3">Une erreur</li>
+    <li data-src="https://vincentbreton.fr/wp-content/uploads/2025/12/ilyadeschoses.mp3">Il y a des choses</li>
+    <li data-src="https://vincentbreton.fr/wp-content/uploads/2025/12/buridan.mp3">Buridan</li>
+    <li data-src="https://vincentbreton.fr/wp-content/uploads/2025/12/alorsjaccepte.mp3">Alors j'accepte</li>
+  </ol>
+</div>
+
+<script>
+  const player = document.getElementById('playlist-player');
+  const tracks = document.querySelectorAll('#playlist-tracks li');
+  let currentTrack = 0;
+
+  function loadTrack(index) {
+    player.src = tracks[index].getAttribute('data-src');
+    player.load();
+    tracks.forEach(t => t.classList.remove('active'));
+    tracks[index].classList.add('active');
+    currentTrack = index;
+  }
+
+  tracks.forEach((track, index) => {
+    track.addEventListener('click', () => {
+      loadTrack(index);
+      player.play();
+    });
+  });
+
+  player.addEventListener('ended', () => {
+    currentTrack++;
+    if (currentTrack < tracks.length) {
+      loadTrack(currentTrack);
+      player.play();
+    }
+  });
+
+  loadTrack(0);
+</script>
